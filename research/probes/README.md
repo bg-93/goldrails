@@ -4,6 +4,8 @@ This study asks whether intermediate activations from a **trained decision model
 
 This is a diagnostic experiment on one use case, separate from the benchmark's fixed-rule, multi-suite leaderboard. The probe still runs the full decision model; it is not a cheap standalone text classifier.
 
+A [formatting robustness follow-up](formatting_robustness/README.md) provides Colab notebooks that keep these probe settings frozen while testing the same requests in JSON, Markdown, and XML wrappers. No results from that follow-up are claimed until its notebooks are run and the generated variants are reviewed.
+
 ## Shared evaluation
 
 - Both full runs used the same frozen [nine policy questions](inputs/frozen_questions.json), the same dataset revision `13beb711a4c2de3f9652bab02570c7c439a2f79b`, and identical ordered [train](inputs/train_row_manifest.csv), [validation](inputs/validation_row_manifest.csv), and [test](inputs/test_row_manifest.csv) manifests.
