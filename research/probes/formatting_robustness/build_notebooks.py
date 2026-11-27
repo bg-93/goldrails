@@ -220,6 +220,18 @@ display(results.round(4))
 results.to_csv(OUT / "formatting_results.csv", index=False)
 pd.DataFrame(per_row).to_csv(OUT / "formatting_per_row.csv", index=False)
 
+if not PILOT:
+    published_baseline = ({"StrandsAgents/strands-decider-2B-hobson-v19":
+                           {"native_tuned": .883, "probe": .969},
+                           "jaredpalmer/kev-4b":
+                           {"native_tuned": .965, "probe": .984}})[MODEL_ID]
+    for method, published_ba in published_baseline.items():
+        measured_ba = float(results[(results.condition == "original") &
+                                    (results.method == method)].balanced_accuracy.iloc[0])
+        print(f"Original {method}: this run {measured_ba:.3f}; published {published_ba:.3f}")
+        if abs(measured_ba - published_ba) > .02:
+            print("WARNING: baseline differs by >2 points. Investigate before interpreting deltas.")
+
 # Paired difference in degradation: negative means the probe degrades more.
 comparison = []
 for condition in CONDITIONS[1:]:
